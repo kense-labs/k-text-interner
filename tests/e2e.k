@@ -19,5 +19,15 @@ fn main() {
     // 03: resolve stored symbols
     var txt: u8[>..] = [];
     assert(text_interner::lookup_text(it, id1, txt) == 0 && txt[..] == "bar");
+
+    // 04: invalid limits & arena byte budget exceeded
+    var bad_it = text_interner::Interner { max_syms: 0, max_bytes: 8, .. };
+    let rc_lim = text_interner::intern_text(bad_it, "a", id2);
+    assert(rc_lim == 1 && text_interner::interner_diagnostic(rc_lim) == "invalid interner limits");
+    var small_it = text_interner::Interner { max_syms: 4, max_bytes: 5, .. };
+    assert(text_interner::intern_text(small_it, "hello", id2) == 0);
+    let rc_mem = text_interner::intern_text(small_it, "x", id2);
+    assert(rc_mem == 3 && text_interner::interner_diagnostic(rc_mem) == "arena byte budget exceeded");
+    assert(text_interner::interner_diagnostic(0) == "ok");
     print("E2E OK");
 }
