@@ -1,6 +1,6 @@
 namespace text_interner;
 import std;
-import .internal.core;
+import .internal.text_interner_core;
 
 struct Interner {
     max_syms:  i64     = 32,
@@ -24,7 +24,7 @@ fn intern_text(it: Interner&, s: const u8[:], sym_id: i64&) -> i64 {
         return 1;
     }
     for i in it.count {
-        if core::span_eq(it.arena[..], it.offs[i], it.lens[i], s) {
+        if text_interner_core::span_eq(it.arena[..], it.offs[i], it.lens[i], s) {
             sym_id = i;
             return 0;
         }
@@ -38,7 +38,7 @@ fn intern_text(it: Interner&, s: const u8[:], sym_id: i64&) -> i64 {
     let id = it.count;
     it.offs[id] = it.arena.len;
     it.lens[id] = s.len;
-    core::push_slice(it.arena, s);
+    text_interner_core::push_slice(it.arena, s);
     it.count += 1;
     sym_id = id;
     return 0;
@@ -48,6 +48,6 @@ fn lookup_text(it: Interner&, sym_id: i64, out: u8[>..]&) -> i64 {
     if sym_id < 0 || sym_id >= it.count { return 1; }
     let off = it.offs[sym_id];
     let len = it.lens[sym_id];
-    core::push_slice(out, it.arena[off..off + len]);
+    text_interner_core::push_slice(out, it.arena[off..off + len]);
     return 0;
 }

@@ -1,4 +1,4 @@
-namespace core;
+namespace text_interner_core;
 import std;
 
 fn span_eq(arena: const u8[:], off: i64, len: i64, s: const u8[:]) -> bool {
