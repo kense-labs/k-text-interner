@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `8cbef316dfd958d233e842d2304188bd91d244a1`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `b701bb1fad8b6c898790dc968f9b61d44c549a41`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为有界字符串驻留池，将唯一字符串紧凑存入连续字节区并返回稳定符号编号；重复驻留返回原编号，超容时不破坏已有符号。
 - [独立判据及枚举](model.k) 生成 54 个观察值，期望为真的有 30 个，为假的有 24 个。
 - 输入边界为槽位上限 1..3 与字节池上限 4..8 下连续驻留相同与不同字符串，核对去重幂等性、编号稳定与还原一致。
-- 契约文件 SHA-256 为 `7231e4b618359ad967fe3ec04b49e1ab89b34952ce4e4be9eb1783ae56ebb8b5`。
+- 契约文件 SHA-256 为 `0ea5086af22f700d9f1f98fc3a631be6457a9ab5cbf1cbdd84efab0982b73e05`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if core::span_eq(it.arena[..], it.offs[i], it.lens[i], s)` 改为 `if it.lens[i] == s.len` 后，第 1 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if text_interner_core::span_eq(it.arena[..], it.offs[i], it.lens[i], s)` 改为 `if it.lens[i] == s.len` 后，第 1 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

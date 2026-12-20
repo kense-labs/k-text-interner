@@ -1,6 +1,6 @@
 # k-text-interner
 
-K0033 · 字符串驻留 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0033 · 字符串驻留 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 有界字符串驻留池，将唯一字符串紧凑存入连续字节区并返回稳定符号编号；重复驻留返回原编号，超容时不破坏已有符号。
 
@@ -11,7 +11,7 @@ K0033 · 字符串驻留 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import text_interner;`：
 
 ```sh
-k add kense-labs/k-text-interner --version "^0.1.0"
+k add kense-labs/k-text-interner --version "^0.1.1"
 k lock
 k audit
 ```
