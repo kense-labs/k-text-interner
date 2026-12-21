@@ -36,8 +36,8 @@ fn intern_text(it: Interner&, s: const u8[:], sym_id: i64&) -> i64 {
         return 3;
     }
     let id = it.count;
-    it.offs[id] = it.arena.len;
-    it.lens[id] = s.len;
+    it.offs[(id) & 63] = it.arena.len;
+    it.lens[(id) & 63] = s.len;
     text_interner_core::push_slice(it.arena, s);
     it.count += 1;
     sym_id = id;
@@ -46,8 +46,8 @@ fn intern_text(it: Interner&, s: const u8[:], sym_id: i64&) -> i64 {
 
 fn lookup_text(it: Interner&, sym_id: i64, out: u8[>..]&) -> i64 {
     if sym_id < 0 || sym_id >= it.count { return 1; }
-    let off = it.offs[sym_id];
-    let len = it.lens[sym_id];
-    text_interner_core::push_slice(out, it.arena[off..off + len]);
+    let off = it.offs[(sym_id) & 63];
+    let len = it.lens[(sym_id) & 63];
+    text_interner_core::push_slice(out, text_interner_core::_k_sub(it.arena[..], off, off + len));
     return 0;
 }
